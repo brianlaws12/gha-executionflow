@@ -7,6 +7,12 @@ jobs:
       matrix:
         node-version: [12, 14, 16]
         operating-system: [ubuntu-latest, windows-latest]
+        include: #used to add single combinations node 18 on ubuntu latest, 1 combination added
+          - node-version: 18
+            operating-system: ubuntu-latest
+        exclude: #used to exclude combination node 12 on windows latest from matrix above
+          - node-version: 12
+            operating-system: windows-latest
     runs-on: ${{ matrix.operating-system }}
     steps:
       - name: Get code
